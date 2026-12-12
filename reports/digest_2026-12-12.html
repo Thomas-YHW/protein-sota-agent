@@ -243,18 +243,18 @@
     
     <div class="exec-card">
       <h2 class="exec-title">⚡ Today's State of the Art Snapshot</h2>
-      <p class="exec-text">Today's computational biology papers highlight major advances in fine-tuning biomolecular foundational models, diagnosing structural blind spots in protein language models (pLMs), and elucidating the functional biophysics of biomolecular condensates. A notable methodological theme is the shift toward targeted structural and property-guided refinement of deep learning models. For instance, LipidBoltz fine-tunes Boltz-1 for non-annular lipid-protein co-folding, while discrete diffusion models are being guided iteratively using black-box rewards for sequence optimization. Concurrently, mechanistic probing of ESM-2 reveals severe failure modes in predicting stability changes for charge-altering mutations—a deficit successfully corrected by light-weight hybrid models that bridge pLM representations with explicit structural descriptors.
-
-In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase separation (LLPS), research moves beyond passive compartmentalization toward functional active microenvironments. Experimental and computational findings reveal that biomolecular condensates can directly modulate membrane ion channel gating kinetics and conductance. Furthermore, minimalistic peptide models using stickers-and-spacers frameworks demonstrate how metal coordination regulates condensate lifespan, catalytic activity, and structural maturation into amyloid-like fibers. Finally, pLMs continue to revolutionize high-throughput search and TCR-antigen binding predictions, with fast vector search implementations like ProtFaiss enabling sub-millisecond remote homology retrieval across ultra-large databases.</p>
+      <p class="exec-text">Today's research highlights major strides in addressing architectural blindspots in structural prediction and protein language models (pLMs), while revealing deep functional insights into intrinsically disordered regions (IDRs) and biomolecular condensates. A prominent theme is the systematic diagnosis and correction of pLM failure modes—such as ESM-2's severe inaccuracy in predicting stability changes for charge-changing mutations despite having latent structural representations—and the adaptation of co-folding models like Boltz-1 (LipidBoltz) to resolve non-annular lipid-protein interfaces. Furthermore, generative sequence modeling benefits from iterative value-guided tilting, enabling gradient-free optimization of discrete diffusion models on complex downstream biological rewards.</p>
       
       <div style="margin-top: 12px;">
         <strong style="font-size: 12px; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; display: block; margin-bottom: 6px;">Key Emerging Trends:</strong>
         
-        <span class="trend-pill">✦ Fine-Tuning & Diagnostic Correction of Biomolecular Models: Moving beyond zero-shot inference by correcting systematic pLM deficiencies (e.g., charge-changing mutations in ESM-2) and fine-tuning co-folding models like Boltz-1 for non-protein ligands.</span>
+        <span class="trend-pill">✦ Diagnosis and structural feature calibration of pLM embeddings to fix charge-changing mutation stability prediction errors.</span>
         
-        <span class="trend-pill">✦ Functional & Biophysical Coupling of Biomolecular Condensates: Uncovering how phase-separated droplets actively regulate membrane-bound ion channels, encapsulate catalytic processes, and transition into fibrous assemblies.</span>
+        <span class="trend-pill">✦ Fine-tuning unified co-folding frameworks (Boltz-1) with custom diffusion loss functions for non-protein ligands like non-annular lipids.</span>
         
-        <span class="trend-pill">✦ Scalable pLM Embeddings for Retrieval & Immunoinformatics: Integration of ESM-2 and ProtT5 with fast vector indices (FAISS) and cross-attention architectures to optimize TCR-peptide interaction prediction and billion-scale remote homology search.</span>
+        <span class="trend-pill">✦ Iterative soft-value estimation and tilting for gradient-free reward alignment in discrete biological diffusion models.</span>
+        
+        <span class="trend-pill">✦ Direct functional modulation of membrane proteins and channel electrophysiology by biomolecular condensates.</span>
         
       </div>
       
@@ -290,17 +290,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Zero-shot protein language models like ESM-2 are assumed to be uniformly accurate for variant effect prediction, yet frequently produce large residual errors on specific mutation types.
+          <span class="point-label">🎯 Bottleneck:</span> ESM-2 zero-shot mutation stability (ddG) predictions suffer from systematic, unexplained large errors specifically concentrated on charge-altering mutations.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> The study demonstrates that ESM-2 embeddings implicitly contain structural details but fail to score charge-changing mutations accurately; training a lightweight structure-aware correction head closed up to 96.5% of the MAE error gap.
+          <span class="point-label">⚡ Innovation:</span> By showing that ESM-2 embeddings actually retain structural awareness internally, the authors trained a lightweight 5-feature correction head that bridges up to 96.5% of the MAE gap relative to fully structure-aware predictors.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Crucial guidance for variant effect predictors, ensuring structural electrostatic features are explicitly integrated when ranking mutation stability.
+          <span class="point-label">🚀 Design Impact:</span> Significantly improves the reliability of pLM-driven variant effect predictions and protein engineering workflows targeting charged surface residues.
         </div>
         
       </div>
@@ -312,7 +312,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://arxiv.org/pdf/2612.16089v1" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Embeddings</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Stability</span>
         
       </div>
     </div>
@@ -344,17 +344,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> General-purpose co-folding models like AlphaFold 3 and Boltz-1 often fail to accurately predict binding poses and physically valid geometries for non-annular functional lipids.
+          <span class="point-label">🎯 Bottleneck:</span> General biomolecular co-folding models like AlphaFold3 and baseline Boltz-1 frequently fail to accurately predict non-annular lipid binding poses and interfacial geometries.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> LipidBoltz adapts Boltz-1 via rigid protein alignment and an enhanced diffusion loss tuned on 1,839 lipid-protein structures, achieving 60% pose accuracy at 3Å RMSD compared to 50% for AF3.
+          <span class="point-label">⚡ Innovation:</span> LipidBoltz adapts Boltz-1 using 1,839 curated non-annular lipid-protein structures combined with an enhanced lipid coordinate diffusion loss, improving pose accuracy to 60% compared to AF3's 50%.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Significantly advances deep learning prediction of lipid-protein regulatory interactions and membrane protein drug targets.
+          <span class="point-label">🚀 Design Impact:</span> Expands high-accuracy structure prediction to lipid-gated ion channels, metabolic receptors, and lipid-protein signaling interfaces.
         </div>
         
       </div>
@@ -366,7 +366,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://www.biorxiv.org/content/10.64898/2026.12.05.771604.full.pdf" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#AF3 / Boltz</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Boltz-1 / Lipids</span>
         
       </div>
     </div>
@@ -375,7 +375,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="badge-row">
         <!-- Category Pill -->
         
-        <span class="cat-badge" style="background-color: #ede9fe; color: #5b21b6;">De Novo Generation & Diffusion</span>
+        <span class="cat-badge" style="background-color: #e0f2fe; color: #0369a1;">Inverse Folding & Sequence Design</span>
         
 
         <!-- Source Pill -->
@@ -398,17 +398,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Fine-tuning discrete sequence diffusion models on non-differentiable, black-box bio-molecular properties (such as binding affinity or structural stability) without requiring large labeled datasets or gradient access is a major bottleneck.
+          <span class="point-label">🎯 Bottleneck:</span> Fine-tuning discrete diffusion models on fine-grained biological black-box reward functions (such as binding affinity or structural stability) typically requires prohibitive reward gradients or pre-labeled datasets.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> The authors developed an iterative algorithm that learns a soft-value function from model-generated samples and dynamically tilts the discrete generative process toward high-reward sequence distributions.
+          <span class="point-label">⚡ Innovation:</span> The authors developed an iterative algorithm that alternates between fitting a soft-value function on generated samples and tilting the sampling distribution toward higher-reward regions without reward backpropagation.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Provides a sample-efficient framework to steer generative discrete diffusion and inverse folding models toward multi-objective fitness goals.
+          <span class="point-label">🚀 Design Impact:</span> Provides a robust, gradient-free optimization framework to steer generative sequence models toward arbitrary, non-differentiable biological fitness functions.
         </div>
         
       </div>
@@ -420,7 +420,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://arxiv.org/pdf/2612.17203v1" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Diffusion</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Discrete Diffusion</span>
         
       </div>
     </div>
@@ -452,17 +452,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> While biomolecular condensates are known to cluster membrane receptors and channels, whether they directly alter local channel electrophysiology remains poorly understood.
+          <span class="point-label">🎯 Bottleneck:</span> While condensate-mediated clustering of membrane channels is known, whether condensates intrinsically alter local ion channel functional electrophysiology remained unclear.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Single-channel electrophysiology demonstrated that polyallylamine/ATP condensates shift the conductance-voltage (G-V) curve, induce bursting kinetics, and lower the activation threshold of model channels.
+          <span class="point-label">⚡ Innovation:</span> Single-channel electrophysiology demonstrated that biomimetic polyallylamine/ATP condensates lower activation energy barriers, induce bursting kinetics, and partition channels into the condensate-membrane interface.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Establishes a mechanistic link between liquid-liquid phase separation and direct functional tuning of membrane electrophysiology.
+          <span class="point-label">🚀 Design Impact:</span> Establishes phase-separated condensates as dynamic, local biophysical regulators of ion channel activity and membrane excitability.
         </div>
         
       </div>
@@ -506,17 +506,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> The spatial occupation and dynamic interchain contacts of intrinsically disordered FG-repeat nucleoporins across inner-ring conformational states (constricted vs. dilated) remain unresolved.
+          <span class="point-label">🎯 Bottleneck:</span> The extreme conformational flexibility of FG-repeat intrinsically disordered proteins makes it difficult to resolve how they occupy the central pore during nuclear ring dilation.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Comprehensive all-atom simulations of 128 tethered FG chains revealed that Nup58N and Nup62N dominate central channel occupancy and form the primary cohesive contact network under ring dilation.
+          <span class="point-label">⚡ Innovation:</span> Microsecond all-atom MD of 128 tethered FG chains in constricted vs. dilated NPC models identified Nup58N and Nup62N as the primary occupiers of the central pore axis driving key interchain contacts.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Provides high-resolution biophysical insight into the selective transport barrier governed by IDR networks in the nuclear pore complex.
+          <span class="point-label">🚀 Design Impact:</span> Provides atomic-level spatial maps of disordered selective transport barriers crucial for designing synthetic nuclear transport receptors and pore mimetics.
         </div>
         
       </div>
@@ -528,7 +528,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://www.biorxiv.org/content/10.64898/2026.12.05.771558.full.pdf" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#IDRs / Low-Complexity</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#IDRs / FG-Repeats</span>
         
       </div>
     </div>
@@ -537,7 +537,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="badge-row">
         <!-- Category Pill -->
         
-        <span class="cat-badge" style="background-color: #f3e8ff; color: #6b21a8;">Protein Language Models & Embeddings</span>
+        <span class="cat-badge" style="background-color: #d1fae5; color: #047857;">Antibodies & Targeted Binders</span>
         
 
         <!-- Source Pill -->
@@ -548,11 +548,11 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       </div>
 
       <h3 class="paper-title">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42826574/" target="_blank">Evaluation of protein sequence retrieval via protein language model embeddings and FAISS</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43068668/" target="_blank">Epitope-guided CDR engineering of VHH nanobodies targeting LasR quorum sensing in Pseudomonas aeruginosa validated by atomistic simulation and end-point binding free energy calculations</a>
       </h3>
 
       <div class="paper-meta">
-        ✍️ Wu Can, Zhang Haoran, Chen Liqiong &nbsp;•&nbsp; 
+        ✍️ Arulsamy Stalin, Radhakrishnan Vikram, Priya Rashmi, Khan Shaista, Kumar Vanktesh &nbsp;•&nbsp; 
         🗓️ 2027 Feb
       </div>
 
@@ -560,83 +560,29 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Traditional alignment tools (BLAST/MMseqs2) lose sensitivity in the twilight zone (<30% sequence identity) and scale poorly to billion-scale databases.
+          <span class="point-label">🎯 Bottleneck:</span> Pseudomonas aeruginosa antibiotic resistance necessitates anti-virulence strategies that disrupt LasR signaling without imposing survival selection pressure.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Integrated ESM-2 pooling representations with FAISS approximate nearest neighbor indexing, achieving ~0.02ms query speeds and robust remote homology detection.
+          <span class="point-label">⚡ Innovation:</span> Executed a 7-phase computational protocol integrating B-cell epitope mapping, de novo CDR generation, explicit-solvent MD, and MM-GBSA binding free energy evaluation to design high-affinity VHH binders.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Enables instant vector-database retrieval of novel protein folds and remote functional homologs across metagenomic datasets.
+          <span class="point-label">🚀 Design Impact:</span> Demonstrates a complete computational workflow for engineering single-domain antibodies against undruggable bacterial targets.
         </div>
         
       </div>
 
       <!-- Action Row -->
       <div class="action-row">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42826574/" class="btn btn-primary" target="_blank">View Paper ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43068668/" class="btn btn-primary" target="_blank">View Paper ↗</a>
         
-        <a href="https://doi.org/10.1016/j.compbiolchem.2026.109411" class="btn btn-secondary" target="_blank">PDF ↗</a>
-        
-        
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Embeddings</span>
-        
-      </div>
-    </div>
-    
-    <div class="paper-card ">
-      <div class="badge-row">
-        <!-- Category Pill -->
-        
-        <span class="cat-badge" style="background-color: #fef3c7; color: #b45309;">IDRs, Phase Separation & Low-Complexity Regions</span>
-        
-
-        <!-- Source Pill -->
-        <span class="source-badge">PubMed</span>
-
-        <!-- Relevance Score Pill -->
-        <span class="score-badge">★ 8/10 SOTA</span>
-      </div>
-
-      <h3 class="paper-title">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42753669/" target="_blank">Metal-encoded droplet longevity enables catalytic microenvironments and drives emergent adhesive properties</a>
-      </h3>
-
-      <div class="paper-meta">
-        ✍️ Mishra Gayatri, Adole Vivek Vishwanath, Kalita Deepsikha, Pradhan Libun, Koner Debasish, Chakraborty Priyadarshi &nbsp;•&nbsp; 
-        🗓️ 2027 Feb
-      </div>
-
-      <!-- Structured Breakdown -->
-      <div class="key-points">
-        
-        <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Controlling the lifetime, catalytic efficacy, and liquid-to-solid transitions of synthetic peptide LLPS droplets remains a fundamental challenge.
-        </div>
+        <a href="https://doi.org/10.1016/j.compbiolchem.2026.109604" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Designed a minimalistic stickers-and-spacers peptide synthon where metal-ligand coordination prolongs droplet lifespan, creates catalytic microenvironments, and directs structural maturation into fibers.
-        </div>
-        
-        
-        <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Informs the rational design of peptide-based biomolecular condensates and functional micro-reactors.
-        </div>
-        
-      </div>
-
-      <!-- Action Row -->
-      <div class="action-row">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42753669/" class="btn btn-primary" target="_blank">View Paper ↗</a>
-        
-        <a href="https://doi.org/10.1016/j.jcis.2026.141597" class="btn btn-secondary" target="_blank">PDF ↗</a>
-        
-        
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Phase Separation</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Nanobody Design</span>
         
       </div>
     </div>
@@ -656,11 +602,11 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       </div>
 
       <h3 class="paper-title">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/43020192/" target="_blank">Spatial mTOR biology: From organelle localization to biomolecular condensates and metabolic control</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43063772/" target="_blank">Structural flexibility of Histatin 5 in urea and thiocyanate solutions: Insights from MD simulations</a>
       </h3>
 
       <div class="paper-meta">
-        ✍️ Long Samuel, Long Abigail &nbsp;•&nbsp; 
+        ✍️ Franco Jorge, Jabbari Parnia, Vitagliano Luigi, Graziano Giuseppe, Paladino Antonella &nbsp;•&nbsp; 
         🗓️ 2027 Feb
       </div>
 
@@ -668,29 +614,29 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Understanding how metabolic master regulators like mTOR achieve specificity across spatial compartments and stresses.
+          <span class="point-label">🎯 Bottleneck:</span> Characterizing how environmental osmolytes disrupt the dynamic conformational ensembles of functional intrinsically disordered peptides (IDPs) requires extensive atomistic sampling.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Comprehensive review synthesizing physical principles governing mTORC1/mTORC2 spatial recruitment, membrane curvature, and 3D biomolecular condensation.
+          <span class="point-label">⚡ Innovation:</span> Conducted microsecond all-atom MD on Histatin 5 under urea and thiocyanate denaturing conditions, capturing solvent-driven shifts in disordered ensemble compactness and hydrogen bonding networks.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Provides high-level biological context for targeting mTOR assembly and phase behavior in metabolic engineering.
+          <span class="point-label">🚀 Design Impact:</span> Provides benchmark atomistic trajectories for validating IDP force fields and understanding structural adaptability in disordered antimicrobial peptides.
         </div>
         
       </div>
 
       <!-- Action Row -->
       <div class="action-row">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/43020192/" class="btn btn-primary" target="_blank">View Paper ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43063772/" class="btn btn-primary" target="_blank">View Paper ↗</a>
         
-        <a href="https://doi.org/10.1016/j.cellsig.2026.113009" class="btn btn-secondary" target="_blank">PDF ↗</a>
+        <a href="https://doi.org/10.1016/j.compbiolchem.2026.109583" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Phase Separation</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#IDR Ensembles</span>
         
       </div>
     </div>
@@ -722,17 +668,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Identifying Type I Secretion System (T1SS) substrates (T1SPs) across Gram-negative bacteria is challenging due to weak sequence conservation.
+          <span class="point-label">🎯 Bottleneck:</span> Identifying Type I Secretion System (T1SS) machinery and diverse, poorly conserved substrate proteins across diverse Gram-negative genomes is challenging using sequence homology alone.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Screened 2,996 bacterial genomes to map 4,967 T1SS loci and benchmarked pLMs and machine learning models to expand substrate discovery.
+          <span class="point-label">⚡ Innovation:</span> Screened 2,996 genomes to identify 4,967 high-confidence T1SS complexes and trained protein language model ensembles to predict non-classical T1SS substrates.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Demonstrates the power of pLMs in annotating specialized secretion substrates for bioengineering and pathogen target discovery.
+          <span class="point-label">🚀 Design Impact:</span> Provides a powerful computational resource for secretome annotation and engineering effector protein export systems.
         </div>
         
       </div>
@@ -744,7 +690,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://doi.org/10.1016/j.micres.2026.128814" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Embeddings</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Secretion</span>
         
       </div>
     </div>
@@ -753,7 +699,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="badge-row">
         <!-- Category Pill -->
         
-        <span class="cat-badge" style="background-color: #d1fae5; color: #047857;">Antibodies & Targeted Binders</span>
+        <span class="cat-badge" style="background-color: #f3e8ff; color: #6b21a8;">Protein Language Models & Embeddings</span>
         
 
         <!-- Source Pill -->
@@ -776,17 +722,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Experimental identification of tumor T-cell antigens is labor-intensive, requiring high-accuracy computational sequence classifiers.
+          <span class="point-label">🎯 Bottleneck:</span> Experimental identification of tumor T-cell antigens is labor-intensive, while current sequence-only ML models lack local structural-chemical feature resolution.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Fused ProtT5 semantic embeddings with sequence-matrix local descriptors via cross-attention, coupled to a hybrid CNN-GLU architecture.
+          <span class="point-label">⚡ Innovation:</span> Developed a multimodal architecture merging ProtT5 pLM context representations with SMR-LPQ intrinsic local descriptors via cross-attention and hybrid CNN-GLU networks.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Enhances immunoinformatic workflows for immunogenic tumor antigen screening and TCR binder design.
+          <span class="point-label">🚀 Design Impact:</span> Accelerates neoantigen discovery and computational T-cell receptor target identification for personalized cancer vaccines.
         </div>
         
       </div>
@@ -798,7 +744,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://doi.org/10.1016/j.compbiolchem.2026.109519" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Embeddings</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Immunoinformatics</span>
         
       </div>
     </div>
@@ -807,7 +753,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="badge-row">
         <!-- Category Pill -->
         
-        <span class="cat-badge" style="background-color: #d1fae5; color: #047857;">Antibodies & Targeted Binders</span>
+        <span class="cat-badge" style="background-color: #f3e8ff; color: #6b21a8;">Protein Language Models & Embeddings</span>
         
 
         <!-- Source Pill -->
@@ -830,17 +776,17 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Pure sequence-based TCR-peptide interaction models miss higher-order biomedical context surrounding immune recognition.
+          <span class="point-label">🎯 Bottleneck:</span> Pure amino acid sequence models fail to capture broad immunological context and biomedical knowledge critical for TCR-peptide binding specificity.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Combined biomedical language text representations with protein sequence embeddings using a cross-modal Transformer and gating aggregation module.
+          <span class="point-label">⚡ Innovation:</span> Engineered a cross-modal framework that fuses biomedical text semantic representations with pLM sequence embeddings using a Complementary Fusion-Gating Aggregation module.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Improves binding specificity prediction for T-cell receptor therapeutic design.
+          <span class="point-label">🚀 Design Impact:</span> Enhances the predictive generalization of TCR-peptide interaction models across unseen epitopes in immunotherapeutic design.
         </div>
         
       </div>
@@ -852,7 +798,7 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
         <a href="https://doi.org/10.1016/j.compbiolchem.2026.109446" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#Antibody</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / TCR Interactions</span>
         
       </div>
     </div>
@@ -861,22 +807,22 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="badge-row">
         <!-- Category Pill -->
         
-        <span class="cat-badge" style="background-color: #f3e8ff; color: #6b21a8;">Protein Language Models & Embeddings</span>
+        <span class="cat-badge" style="background-color: #fef3c7; color: #b45309;">IDRs, Phase Separation & Low-Complexity Regions</span>
         
 
         <!-- Source Pill -->
         <span class="source-badge">PubMed</span>
 
         <!-- Relevance Score Pill -->
-        <span class="score-badge">★ 7/10 SOTA</span>
+        <span class="score-badge">★ 6/10 SOTA</span>
       </div>
 
       <h3 class="paper-title">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42849164/" target="_blank">Heterogeneous fusion of statistical sequence features and ESM2 representations improves protein-protein interaction prediction</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43020192/" target="_blank">Spatial mTOR biology: From organelle localization to biomolecular condensates and metabolic control</a>
       </h3>
 
       <div class="paper-meta">
-        ✍️ Khorramfard Alireza, Alitappeh Reza Javanmard, Nosarti Amirhossein Taleshi &nbsp;•&nbsp; 
+        ✍️ Long Samuel, Long Abigail &nbsp;•&nbsp; 
         🗓️ 2027 Feb
       </div>
 
@@ -884,29 +830,83 @@ In the field of intrinsically disordered regions (IDRs) and liquid-liquid phase 
       <div class="key-points">
         
         <div class="point-item">
-          <span class="point-label">🎯 Bottleneck:</span> Deep learning models relying solely on raw pLM embeddings often incur high computational overhead and overlook explicit statistical composition properties.
+          <span class="point-label">🎯 Bottleneck:</span> Connecting biochemical mTOR cascade events to dynamic cellular spatial architecture and condensate compartmentalization remains a major challenge.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">⚡ Innovation:</span> Integrated statistical descriptors with ESM-2 embeddings via Kernel PCA reduction and LightGBM classification, surpassing single-mode models.
+          <span class="point-label">⚡ Innovation:</span> Synthesized structural principles dictating mTORC1/mTORC2 recruitment across organelle contact sites, membrane curvature gradients, and 3D biomolecular condensates under metabolic stress.
         </div>
         
         
         <div class="point-item">
-          <span class="point-label">🚀 Design Impact:</span> Offers a computationally efficient feature-engineering strategy for large-scale protein interactome mapping.
+          <span class="point-label">🚀 Design Impact:</span> Provides a comprehensive mechanistic reference for bioengineers targeting spatially organized signallosomes and condensate-anchored kinases.
         </div>
         
       </div>
 
       <!-- Action Row -->
       <div class="action-row">
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42849164/" class="btn btn-primary" target="_blank">View Paper ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43020192/" class="btn btn-primary" target="_blank">View Paper ↗</a>
         
-        <a href="https://doi.org/10.1016/j.compbiolchem.2026.109451" class="btn btn-secondary" target="_blank">PDF ↗</a>
+        <a href="https://doi.org/10.1016/j.cellsig.2026.113009" class="btn btn-secondary" target="_blank">PDF ↗</a>
         
         
-        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#pLM / Embeddings</span>
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#mTOR Condensates</span>
+        
+      </div>
+    </div>
+    
+    <div class="paper-card ">
+      <div class="badge-row">
+        <!-- Category Pill -->
+        
+        <span class="cat-badge" style="background-color: #f3e8ff; color: #6b21a8;">Structure & Complex Prediction</span>
+        
+
+        <!-- Source Pill -->
+        <span class="source-badge">PubMed</span>
+
+        <!-- Relevance Score Pill -->
+        <span class="score-badge">★ 6/10 SOTA</span>
+      </div>
+
+      <h3 class="paper-title">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42988191/" target="_blank">Computational structural dynamics and preliminary heterologous expression suggest a rigid-anchor, flexible-melting RNA chaperone mechanism for rice OsCSP1</a>
+      </h3>
+
+      <div class="paper-meta">
+        ✍️ Liang Yue, Zhang Jinyi, An Xinyi, Kong Ying, Xu Liangyuan, Liu Jian, Zhao Fei, Wu Jiang &nbsp;•&nbsp; 
+        🗓️ 2027 Feb
+      </div>
+
+      <!-- Structured Breakdown -->
+      <div class="key-points">
+        
+        <div class="point-item">
+          <span class="point-label">🎯 Bottleneck:</span> The structural dynamics governing how plant cold shock proteins unwind nucleic acid secondary structures under cold stress are incompletely understood.
+        </div>
+        
+        
+        <div class="point-item">
+          <span class="point-label">⚡ Innovation:</span> Combined E. coli heterologous expression assays with explicit-solvent MD simulations to reveal how OsCSP1 anchors RNA via a rigid nucleic acid-binding domain while using flexible loops to melt secondary structure.
+        </div>
+        
+        
+        <div class="point-item">
+          <span class="point-label">🚀 Design Impact:</span> Informs the rational engineering of plant stress-tolerance RNA chaperones for crop protection.
+        </div>
+        
+      </div>
+
+      <!-- Action Row -->
+      <div class="action-row">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42988191/" class="btn btn-primary" target="_blank">View Paper ↗</a>
+        
+        <a href="https://doi.org/10.1016/j.pep.2026.107031" class="btn btn-secondary" target="_blank">PDF ↗</a>
+        
+        
+        <span style="float: right; font-size: 11px; color: #94a3b8; line-height: 28px;">#MD / Chaperones</span>
         
       </div>
     </div>
